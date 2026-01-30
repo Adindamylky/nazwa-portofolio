@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adinda's Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Quicksand:wght@300;400;500;600;700&amp;family=Comfortaa:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .cute-font {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .heading-font {
+      font-family: 'Comfortaa', cursive;
+    }
+
+    /* Batik Pattern Background */
+    .batik-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* Floating Particles Animation */
+    @keyframes float-particle {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle:nth-child(1) { left: 10%; animation: float-particle 15s infinite; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 25%; animation: float-particle 18s infinite; animation-delay: 3s; }
+    .particle:nth-child(3) { left: 40%; animation: float-particle 20s infinite; animation-delay: 6s; }
+    .particle:nth-child(4) { left: 60%; animation: float-particle 17s infinite; animation-delay: 2s; }
+    .particle:nth-child(5) { left: 75%; animation: float-particle 19s infinite; animation-delay: 5s; }
+    .particle:nth-child(6) { left: 85%; animation: float-particle 16s infinite; animation-delay: 8s; }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      font-family: 'Comfortaa', cursive;
+      font-weight: 600;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background-color: #FFB3D9;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: #FFB3D9;
+      transform: translateY(-2px);
+    }
+
+    .polaroid {
+      background: #F5E6D3;
+      padding: 20px;
+      padding-bottom: 70px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(255, 179, 217, 0.2);
+      transform: rotate(-5deg);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .polaroid::before {
+      content: '📸';
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      font-size: 24px;
+      opacity: 0.5;
+    }
+
+    .polaroid:hover {
+      transform: rotate(2deg) scale(1.08) translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 8px 16px rgba(255, 179, 217, 0.4);
+    }
+
+    .profile-image {
+      width: 280px;
+      height: 320px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 4px;
+    }
+
+    .polaroid-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-family: 'Pacifico', cursive;
+      color: #1a2b4a;
+      font-size: 16px;
+      opacity: 0.7;
+    }
+
+    .cta-button {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-family: 'Comfortaa', cursive;
+      font-weight: 600;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(255, 105, 180, 0.5);
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .card {
+      background: rgba(245, 230, 211, 0.12);
+      border: 3px solid #F5E6D3;
+      border-radius: 20px;
+      padding: 28px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 179, 217, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+      border-color: #FFB3D9;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+
+    @keyframes wiggle-tail {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(-15deg); }
+    }
+
+    @keyframes ear-twitch {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-5deg); }
+    }
+
+    @keyframes peek {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(10px); }
+    }
+
+    @keyframes walk {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100px); }
+    }
+
+    .cat-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .cat-tail {
+      animation: wiggle-tail 2.5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .cat-ear {
+      animation: ear-twitch 2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .cat-peek {
+      animation: peek 3s ease-in-out infinite;
+    }
+
+    .cat-walk {
+      animation: walk 20s linear infinite;
+    }
+
+    .icon-hover {
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .icon-hover:hover {
+      transform: scale(1.2) rotate(10deg);
+      filter: drop-shadow(0 4px 8px rgba(255, 179, 217, 0.6));
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 179, 217, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(255, 179, 217, 0.8)); }
+    }
+
+    .icon-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .main-wrapper {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full"><!-- Batik Pattern Background -->
+  <div class="batik-pattern">
+   <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
+     <pattern id="batik-pattern" x="0" y="0" width="200" height="200" patternunits="userSpaceOnUse"><!-- Batik Floral -->
+      <circle cx="50" cy="50" r="15" fill="none" stroke="#F5E6D3" stroke-width="2" />
+      <circle cx="50" cy="50" r="20" fill="none" stroke="#F5E6D3" stroke-width="1" opacity="0.5" />
+      <path d="M50 30 Q60 40 50 50 Q40 40 50 30" fill="#F5E6D3" opacity="0.3" />
+      <path d="M50 70 Q60 60 50 50 Q40 60 50 70" fill="#F5E6D3" opacity="0.3" />
+      <path d="M30 50 Q40 60 50 50 Q40 40 30 50" fill="#F5E6D3" opacity="0.3" />
+      <path d="M70 50 Q60 60 50 50 Q60 40 70 50" fill="#F5E6D3" opacity="0.3" /> <!-- Cat Head Silhouette -->
+      <circle cx="150" cy="50" r="12" fill="#F5E6D3" opacity="0.4" />
+      <path d="M140 40 L135 30 L142 38 Z" fill="#F5E6D3" opacity="0.4" />
+      <path d="M160 40 L165 30 L158 38 Z" fill="#F5E6D3" opacity="0.4" /> <!-- Paw Prints -->
+      <ellipse cx="100" cy="100" rx="8" ry="10" fill="#F5E6D3" opacity="0.3" />
+      <circle cx="92" cy="90" r="4" fill="#F5E6D3" opacity="0.3" />
+      <circle cx="100" cy="88" r="4" fill="#F5E6D3" opacity="0.3" />
+      <circle cx="108" cy="90" r="4" fill="#F5E6D3" opacity="0.3" /> <!-- DNA Helix -->
+      <path d="M170 100 Q180 110 170 120 Q160 130 170 140" stroke="#F5E6D3" stroke-width="2" fill="none" opacity="0.4" />
+      <path d="M180 100 Q170 110 180 120 Q190 130 180 140" stroke="#F5E6D3" stroke-width="2" fill="none" opacity="0.4" />
+      <line x1="170" y1="105" x2="180" y2="105" stroke="#F5E6D3" stroke-width="1" opacity="0.4" />
+      <line x1="170" y1="120" x2="180" y2="120" stroke="#F5E6D3" stroke-width="1" opacity="0.4" />
+      <line x1="170" y1="135" x2="180" y2="135" stroke="#F5E6D3" stroke-width="1" opacity="0.4" /> <!-- Tooth Shape -->
+      <path d="M20 150 Q15 155 20 160 L25 165 L30 160 Q35 155 30 150 Q25 145 20 150" fill="#F5E6D3" opacity="0.3" />
+     </pattern>
+    </defs> <rect width="100%" height="100%" fill="url(#batik-pattern)" />
+   </svg>
+  </div><!-- Floating Particles -->
+  <div class="particle">
+   <svg width="20" height="20" viewbox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFB3D9" opacity="0.6" />
+   </svg>
+  </div>
+  <div class="particle">
+   <svg width="15" height="15" viewbox="0 0 100 100"><path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" fill="#F5E6D3" opacity="0.7" />
+   </svg>
+  </div>
+  <div class="particle">
+   <svg width="18" height="18" viewbox="0 0 100 100"><circle cx="50" cy="60" r="15" fill="#FFB3D9" opacity="0.5" /> <path d="M40 45 L35 35 L42 43 Z" fill="#FFB3D9" opacity="0.5" /> <path d="M60 45 L65 35 L58 43 Z" fill="#FFB3D9" opacity="0.5" />
+   </svg>
+  </div>
+  <div class="particle">
+   <svg width="16" height="16" viewbox="0 0 100 100"><ellipse cx="50" cy="60" rx="10" ry="12" fill="#F5E6D3" opacity="0.6" /> <circle cx="42" cy="50" r="3" fill="#F5E6D3" opacity="0.6" /> <circle cx="50" cy="48" r="3" fill="#F5E6D3" opacity="0.6" /> <circle cx="58" cy="50" r="3" fill="#F5E6D3" opacity="0.6" />
+   </svg>
+  </div>
+  <div class="particle">
+   <svg width="14" height="14" viewbox="0 0 100 100"><path d="M50 30 Q60 50 50 70 Q40 50 50 30" fill="#FFB3D9" opacity="0.5" />
+   </svg>
+  </div>
+  <div class="particle">
+   <svg width="17" height="17" viewbox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="#F5E6D3" stroke-width="4" opacity="0.6" />
+   </svg>
+  </div>
+  <div class="main-wrapper" style="background-color: #1a2b4a; position: relative; z-index: 2;"><!-- Header -->
+   <header class="sticky top-0 z-50" style="background-color: #1a2b4a; border-bottom: 2px solid #F5E6D3;">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+     <div class="flex items-center gap-3"><!-- Cat Logo SVG -->
+      <svg width="50" height="50" viewbox="0 0 100 100" class="cat-float"><!-- Cat body --> <ellipse cx="50" cy="60" rx="25" ry="30" fill="#E8E8E8" /> <!-- Cat head --> <circle cx="50" cy="35" r="20" fill="#E8E8E8" /> <!-- Left ear --> <path d="M35 20 L30 5 L40 18 Z" fill="#C0C0C0" class="cat-ear" /> <!-- Right ear --> <path d="M65 20 L70 5 L60 18 Z" fill="#C0C0C0" class="cat-ear" /> <!-- Pink shirt --> <ellipse cx="50" cy="65" rx="23" ry="20" fill="#FFB3D9" /> <!-- Face details --> <circle cx="43" cy="33" r="3" fill="#1a2b4a" /> <circle cx="57" cy="33" r="3" fill="#1a2b4a" /> <circle cx="50" cy="38" r="2" fill="#FF69B4" /> <path d="M47 40 Q50 43 53 40" stroke="#1a2b4a" stroke-width="2" fill="none" /> <!-- Whiskers --> <line x1="30" y1="35" x2="20" y2="33" stroke="#1a2b4a" stroke-width="1" /> <line x1="30" y1="38" x2="20" y2="40" stroke="#1a2b4a" stroke-width="1" /> <line x1="70" y1="35" x2="80" y2="33" stroke="#1a2b4a" stroke-width="1" /> <line x1="70" y1="38" x2="80" y2="40" stroke="#1a2b4a" stroke-width="1" /> <!-- Tail --> <path d="M25 75 Q15 80 20 90" stroke="#C0C0C0" stroke-width="6" fill="none" stroke-linecap="round" class="cat-tail" />
+      </svg><span id="site-title" class="text-3xl font-bold cute-font" style="color: #F5E6D3;">Adinda's</span>
+     </div>
+     <ul class="flex gap-8">
+      <li><a href="#home" class="nav-link text-lg" style="color: #F5E6D3;">Home</a></li>
+      <li><a href="#about" class="nav-link text-lg" style="color: #F5E6D3;">About</a></li>
+      <li><a href="#portfolio" class="nav-link text-lg" style="color: #F5E6D3;">Portfolio</a></li>
+      <li><a href="#contact" class="nav-link text-lg" style="color: #F5E6D3;">Contact</a></li>
+     </ul>
+    </nav>
+   </header><!-- Home Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center px-6 py-20 relative"><!-- Floating cats decoration -->
+    <svg width="60" height="60" viewbox="0 0 100 100" class="cat-float absolute top-20 left-10 opacity-30"><circle cx="50" cy="50" r="30" fill="#FFB3D9" /> <path d="M35 35 L25 20 L38 32 Z" fill="#FFB3D9" /> <path d="M65 35 L75 20 L62 32 Z" fill="#FFB3D9" /> <circle cx="42" cy="48" r="3" fill="#1a2b4a" /> <circle cx="58" cy="48" r="3" fill="#1a2b4a" />
+    </svg>
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-center gap-12"><!-- Profile Photo Polaroid -->
+     <div class="polaroid" style="position: relative;">
+      <div class="profile-image">
+  <img src="foto 1.jpeg" alt="Adinda Nazwa" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">
+</div>
+      <div class="polaroid-caption">
+       Adinda 💕
+      </div><!-- Peeking Cat -->
+      <svg width="80" height="80" viewbox="0 0 100 100" class="cat-peek" style="position: absolute; top: -15px; right: -25px;"><ellipse cx="50" cy="60" rx="20" ry="25" fill="#E8E8E8" /> <circle cx="50" cy="35" r="18" fill="#E8E8E8" /> <ellipse cx="50" cy="65" rx="18" ry="15" fill="#FFB3D9" /> <path d="M35 20 L30 5 L38 18 Z" fill="#C0C0C0" class="cat-ear" /> <path d="M65 20 L70 5 L62 18 Z" fill="#C0C0C0" class="cat-ear" /> <circle cx="43" cy="33" r="3" fill="#1a2b4a" /> <circle cx="57" cy="33" r="3" fill="#1a2b4a" /> <circle cx="50" cy="38" r="2" fill="#FF69B4" /> <path d="M45 40 Q50 43 55 40" stroke="#1a2b4a" stroke-width="2" fill="none" /> <path d="M25 75 Q20 80 23 88" stroke="#C0C0C0" stroke-width="5" fill="none" stroke-linecap="round" class="cat-tail" />
+      </svg>
+     </div><!-- Text Content -->
+     <div class="text-center md:text-left max-w-xl">
+      <h1 id="main-name" class="text-5xl md:text-6xl font-bold mb-6 heading-font" style="color: #F5E6D3; text-shadow: 2px 2px 4px rgba(255, 179, 217, 0.3);">Adinda Nazwa Khairunnisa</h1>
+      <p id="greeting-text" class="text-xl md:text-2xl cute-font mb-8" style="color: #F5E6D3; line-height: 1.6;">Haloo, saya Adinda, seorang calon dokter gigi di masa depanmu!</p>
+      <div class="flex flex-col sm:flex-row gap-5 justify-center md:justify-start"><button id="cta-portfolio" class="cta-button px-10 py-4 rounded-full text-lg font-semibold relative z-10" style="background-color: #FFB3D9; color: #F5E6D3;"> <span style="position: relative; z-index: 2;">✨ Lihat Portofolio</span> </button> <button id="cta-contact" class="cta-button px-10 py-4 rounded-full text-lg font-semibold relative z-10" style="background-color: #FFB3D9; color: #F5E6D3;"> <span style="position: relative; z-index: 2;">💌 Hubungi Saya</span> </button>
+      </div>
+     </div>
+    </div><!-- Decorative cat -->
+    <svg width="80" height="80" viewbox="0 0 100 100" class="cat-float absolute bottom-20 right-10 opacity-40"><ellipse cx="50" cy="60" rx="20" ry="25" fill="#F5E6D3" /> <circle cx="50" cy="35" r="18" fill="#F5E6D3" /> <path d="M35 20 L30 8 L38 18 Z" fill="#C0C0C0" /> <path d="M65 20 L70 8 L62 18 Z" fill="#C0C0C0" />
+    </svg>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6 relative">
+    <div class="container mx-auto max-w-4xl">
+     <h2 id="about-title" class="text-4xl md:text-5xl font-bold text-center mb-12 heading-font" style="color: #F5E6D3; text-shadow: 2px 2px 4px rgba(255, 179, 217, 0.3);">Tentang Saya 🌸</h2>
+     <div class="space-y-6">
+      <div class="card">
+       <div class="flex items-start gap-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><circle cx="50" cy="35" r="22" fill="none" stroke="#FFB3D9" stroke-width="3" /> <circle cx="50" cy="35" r="18" fill="#FFB3D9" opacity="0.3" /> <rect x="25" y="60" width="50" height="32" rx="6" fill="none" stroke="#F5E6D3" stroke-width="3" /> <rect x="28" y="63" width="44" height="26" rx="4" fill="#F5E6D3" opacity="0.2" /> <circle cx="35" cy="30" r="4" fill="#1a2b4a" /> <circle cx="65" cy="30" r="4" fill="#1a2b4a" /> <path d="M45 40 Q50 43 55 40" stroke="#1a2b4a" stroke-width="2" fill="none" /> <rect x="28" y="28" width="18" height="3" rx="1.5" fill="#1a2b4a" opacity="0.4" /> <rect x="54" y="28" width="18" height="3" rx="1.5" fill="#1a2b4a" opacity="0.4" />
+        </svg>
+        <p id="about-intro" class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Saya Adinda, yang kerap disapa Dinda. Saya memiliki pribadi yang ceria dan manis, serta berkacamata.</p>
+       </div>
+      </div>
+      <div class="card">
+       <div class="flex items-start gap-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><path d="M50 15 Q55 25 50 35 Q45 25 50 15" fill="#FFB3D9" /> <path d="M35 25 Q40 35 35 45 Q30 35 35 25" fill="#FFB3D9" /> <path d="M65 25 Q70 35 65 45 Q60 35 65 25" fill="#FFB3D9" /> <path d="M42 35 Q47 45 42 55 Q37 45 42 35" fill="#FFB3D9" /> <path d="M58 35 Q63 45 58 55 Q53 45 58 35" fill="#FFB3D9" /> <ellipse cx="50" cy="65" rx="12" ry="18" fill="#F5E6D3" /> <path d="M38 60 Q35 70 40 78" stroke="#F5E6D3" stroke-width="3" fill="none" /> <path d="M62 60 Q65 70 60 78" stroke="#F5E6D3" stroke-width="3" fill="none" />
+        </svg>
+        <p id="about-interests" class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Saya memiliki minat yang kuat pada bidang biologi dan bercita-cita untuk menjadi seorang dokter gigi.</p>
+       </div>
+      </div>
+      <div class="card">
+       <div class="flex items-start gap-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><circle cx="30" cy="50" r="10" fill="none" stroke="#FFB3D9" stroke-width="3" /> <circle cx="50" cy="40" r="12" fill="none" stroke="#FFB3D9" stroke-width="3" /> <circle cx="70" cy="50" r="10" fill="none" stroke="#FFB3D9" stroke-width="3" /> <rect x="26" y="57" width="8" height="18" rx="2" fill="#F5E6D3" /> <rect x="46" y="49" width="8" height="26" rx="2" fill="#F5E6D3" /> <rect x="66" y="57" width="8" height="18" rx="2" fill="#F5E6D3" /> <path d="M20 75 Q50 70 80 75" stroke="#F5E6D3" stroke-width="4" fill="none" stroke-linecap="round" /> <path d="M25 65 L30 60" stroke="#FFB3D9" stroke-width="2" /> <path d="M45 55 L50 50" stroke="#FFB3D9" stroke-width="2" /> <path d="M65 65 L70 60" stroke="#FFB3D9" stroke-width="2" />
+        </svg>
+        <p id="about-skills" class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Di luar akademis, saya juga memiliki keunggulan pada bidang seni, khususnya bernyanyi dan berkreasi.</p>
+       </div>
+      </div>
+     </div><!-- Happy Doctor Cat -->
+     <svg width="120" height="120" viewbox="0 0 100 100" class="cat-float mx-auto mt-12"><ellipse cx="50" cy="65" rx="28" ry="32" fill="#E8E8E8" /> <circle cx="50" cy="35" r="22" fill="#E8E8E8" /> <path d="M35 20 L28 5 L38 18 Z" fill="#FFB3D9" class="cat-ear" /> <path d="M65 20 L72 5 L62 18 Z" fill="#FFB3D9" class="cat-ear" /> <rect x="35" y="60" width="30" height="35" fill="white" opacity="0.9" /> <rect x="45" y="60" width="10" height="35" fill="#F5E6D3" /> <circle cx="43" cy="33" r="4" fill="#1a2b4a" /> <circle cx="57" cy="33" r="4" fill="#1a2b4a" /> <circle cx="50" cy="40" r="2" fill="#FF69B4" /> <path d="M40 44 Q50 50 60 44" stroke="#1a2b4a" stroke-width="2" fill="none" /> <circle cx="30" cy="75" r="3" fill="#FFB3D9" /> <circle cx="70" cy="75" r="3" fill="#FFB3D9" /> <path d="M40 30 L30 28" stroke="#1a2b4a" stroke-width="1" /> <path d="M60 30 L70 28" stroke="#1a2b4a" stroke-width="1" /> <path d="M43 25 Q50 20 57 25" stroke="#F5E6D3" stroke-width="3" fill="none" />
+     </svg>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 px-6">
+    <div class="container mx-auto max-w-5xl">
+     <h2 id="portfolio-title" class="text-4xl md:text-5xl font-bold text-center mb-12 heading-font" style="color: #F5E6D3; text-shadow: 2px 2px 4px rgba(255, 179, 217, 0.3);">Portofolio ⭐</h2>
+     <div class="grid md:grid-cols-2 gap-6"><!-- Portfolio Item 1 -->
+      <div class="card">
+       <div class="flex items-center gap-4 mb-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow"><circle cx="20" cy="50" r="4" fill="#FFB3D9" /> <circle cx="30" cy="45" r="5" fill="#FFB3D9" /> <circle cx="42" cy="42" r="6" fill="#FFB3D9" /> <circle cx="58" cy="42" r="6" fill="#FFB3D9" /> <circle cx="70" cy="45" r="5" fill="#FFB3D9" /> <circle cx="80" cy="50" r="4" fill="#FFB3D9" /> <path d="M15 55 Q20 70 15 80 M25 58 Q30 73 25 83 M38 60 Q42 75 38 85 M58 60 Q62 75 58 85 M72 58 Q77 73 72 83 M85 55 Q90 70 85 80" stroke="#F5E6D3" stroke-width="2" /> <ellipse cx="50" cy="35" rx="15" ry="8" fill="none" stroke="#FFB3D9" stroke-width="2" />
+        </svg>
+        <h3 class="text-xl font-semibold heading-font" style="color: #FFB3D9;">Ketua Ekstrakurikuler 🎵</h3>
+       </div>
+       <p class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Ketua Ekstrakurikuler Paduan Suara SMAN 1 Subang (2024-2025)</p>
+      </div><!-- Portfolio Item 2 -->
+      <div class="card">
+       <div class="flex items-center gap-4 mb-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow"><circle cx="50" cy="30" r="22" fill="none" stroke="#FFB3D9" stroke-width="4" /> <circle cx="50" cy="30" r="15" fill="none" stroke="#FFB3D9" stroke-width="3" /> <circle cx="50" cy="30" r="8" fill="#FFB3D9" /> <path d="M50 52 L50 75" stroke="#F5E6D3" stroke-width="5" /> <path d="M35 75 L65 75" stroke="#F5E6D3" stroke-width="5" stroke-linecap="round" /> <path d="M25 65 L35 55 L45 65 L55 55 L65 65 L75 55" stroke="#FFB3D9" stroke-width="3" fill="none" />
+        </svg>
+        <h3 class="text-xl font-semibold heading-font" style="color: #FFB3D9;">Seksi Acara 📢</h3>
+       </div>
+       <p class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Seksi Acara pada kegiatan Odysey</p>
+      </div><!-- Portfolio Item 3 -->
+      <div class="card">
+       <div class="flex items-center gap-4 mb-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow"><rect x="30" y="40" width="40" height="45" rx="6" fill="none" stroke="#FFB3D9" stroke-width="4" /> <circle cx="40" cy="28" r="10" fill="#F5E6D3" /> <circle cx="50" cy="25" r="10" fill="#F5E6D3" /> <circle cx="60" cy="28" r="10" fill="#F5E6D3" /> <ellipse cx="50" cy="60" rx="12" ry="8" fill="#FFB3D9" /> <path d="M35 70 L42 75 L38 82 Z" fill="#F5E6D3" /> <line x1="30" y1="50" x2="20" y2="50" stroke="#FFB3D9" stroke-width="2" /> <line x1="70" y1="50" x2="80" y2="50" stroke="#FFB3D9" stroke-width="2" /> <line x1="30" y1="60" x2="20" y2="60" stroke="#FFB3D9" stroke-width="2" /> <line x1="70" y1="60" x2="80" y2="60" stroke="#FFB3D9" stroke-width="2" />
+        </svg>
+        <h3 class="text-xl font-semibold heading-font" style="color: #FFB3D9;">Panitia &amp; MC 🎤</h3>
+       </div>
+       <p class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Panitia Rabu Kreasi (dan kerap menjadi MC)</p>
+      </div><!-- Portfolio Item 4 -->
+      <div class="card">
+       <div class="flex items-center gap-4 mb-4">
+        <svg width="50" height="50" viewbox="0 0 100 100" class="icon-hover icon-glow"><rect x="25" y="35" width="50" height="45" rx="5" fill="none" stroke="#FFB3D9" stroke-width="3" /> <rect x="30" y="40" width="40" height="35" rx="3" fill="#FFB3D9" opacity="0.3" /> <circle cx="50" cy="52" r="12" fill="#F5E6D3" /> <path d="M50 40 L50 50 M45 52 L50 52 L52 47" stroke="#1a2b4a" stroke-width="2" /> <path d="M35 25 L50 15 L65 25" stroke="#F5E6D3" stroke-width="4" fill="none" stroke-linecap="round" /> <circle cx="50" cy="15" r="3" fill="#F5E6D3" />
+        </svg>
+        <h3 class="text-xl font-semibold heading-font" style="color: #FFB3D9;">Panitia MPLS 🎓</h3>
+       </div>
+       <p class="text-lg" style="color: #F5E6D3; line-height: 1.7;">Panitia MPLS SMAN 1 Subang (2025)</p>
+      </div>
+     </div><!-- Clapping Cat with Celebration -->
+     <svg width="110" height="110" viewbox="0 0 100 100" class="mx-auto mt-12 cat-float"><ellipse cx="50" cy="62" rx="24" ry="30" fill="#E8E8E8" /> <circle cx="50" cy="35" r="20" fill="#E8E8E8" /> <path d="M35 20 L28 5 L38 18 Z" fill="#FFB3D9" class="cat-ear" /> <path d="M65 20 L72 5 L62 18 Z" fill="#FFB3D9" class="cat-ear" /> <ellipse cx="28" cy="55" rx="10" ry="16" fill="#C0C0C0" /> <ellipse cx="72" cy="55" rx="10" ry="16" fill="#C0C0C0" /> <circle cx="43" cy="33" r="4" fill="#1a2b4a" /> <circle cx="57" cy="33" r="4" fill="#1a2b4a" /> <path d="M38 42 Q50 48 62 42" stroke="#1a2b4a" stroke-width="2.5" fill="none" /> <path d="M15 35 L12 30 L18 32" fill="#FFB3D9" /> <path d="M85 35 L88 30 L82 32" fill="#FFB3D9" /> <circle cx="20" cy="25" r="2" fill="#F5E6D3" /> <circle cx="80" cy="25" r="2" fill="#F5E6D3" /> <path d="M25 20 L22 18" stroke="#FFB3D9" stroke-width="2" /> <path d="M75 20 L78 18" stroke="#FFB3D9" stroke-width="2" />
+     </svg>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6">
+    <div class="container mx-auto max-w-3xl">
+     <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-center mb-12 heading-font" style="color: #F5E6D3; text-shadow: 2px 2px 4px rgba(255, 179, 217, 0.3);">Hubungi Saya 💌</h2>
+     <div class="space-y-6"><!-- Email -->
+      <div class="card flex items-center gap-5">
+       <svg width="55" height="55" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><rect x="15" y="30" width="70" height="48" rx="6" fill="none" stroke="#FFB3D9" stroke-width="4" /> <rect x="18" y="33" width="64" height="42" rx="4" fill="#FFB3D9" opacity="0.2" /> <path d="M15 35 L50 62 L85 35" stroke="#F5E6D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /> <path d="M15 35 L50 62 L85 35" stroke="#FFB3D9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /> <circle cx="70" cy="25" r="3" fill="#F5E6D3" />
+       </svg>
+       <div>
+        <p class="text-sm opacity-80 cute-font" style="color: #F5E6D3;">Email</p><a id="contact-email" href="mailto:adindanazwa2404@gmail.com" class="text-xl hover:underline transition-all" style="color: #FFB3D9;">adindanazwa2404@gmail.com</a>
+       </div>
+      </div><!-- Phone -->
+      <div class="card flex items-center gap-5">
+       <svg width="55" height="55" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><rect x="30" y="12" width="40" height="76" rx="10" fill="none" stroke="#FFB3D9" stroke-width="4" /> <rect x="33" y="15" width="34" height="70" rx="8" fill="#FFB3D9" opacity="0.2" /> <rect x="36" y="22" width="28" height="50" rx="3" fill="#F5E6D3" /> <circle cx="50" cy="80" r="5" fill="#F5E6D3" /> <rect x="43" y="16" width="14" height="3" rx="1.5" fill="#F5E6D3" /> <path d="M40 35 L45 40 L42 45" stroke="#FFB3D9" stroke-width="2" fill="none" /> <path d="M55 40 L60 35 L58 45" stroke="#FFB3D9" stroke-width="2" fill="none" />
+       </svg>
+       <div>
+        <p class="text-sm opacity-80 cute-font" style="color: #F5E6D3;">Telepon</p><a id="contact-phone" href="tel:081284916654" class="text-xl hover:underline transition-all" style="color: #FFB3D9;">081284916654</a>
+       </div>
+      </div><!-- Instagram -->
+      <div class="card flex items-center gap-5">
+       <svg width="55" height="55" viewbox="0 0 100 100" class="icon-hover icon-glow flex-shrink-0"><rect x="20" y="20" width="60" height="60" rx="18" fill="none" stroke="#FFB3D9" stroke-width="4" /> <rect x="23" y="23" width="54" height="54" rx="15" fill="#FFB3D9" opacity="0.2" /> <circle cx="50" cy="50" r="16" fill="none" stroke="#F5E6D3" stroke-width="4" /> <circle cx="50" cy="50" r="10" fill="none" stroke="#F5E6D3" stroke-width="2" /> <circle cx="70" cy="30" r="5" fill="#F5E6D3" /> <path d="M45 45 L55 55 M55 45 L45 55" stroke="#F5E6D3" stroke-width="1.5" opacity="0.5" />
+       </svg>
+       <div>
+        <p class="text-sm opacity-80 cute-font" style="color: #F5E6D3;">Instagram</p><a id="contact-instagram" href="https://instagram.com/odjiemazwa" target="_blank" rel="noopener noreferrer" class="text-xl hover:underline transition-all" style="color: #FFB3D9;">@odjiemazwa</a>
+       </div>
+      </div>
+     </div><!-- Cat with Phone & Hearts -->
+     <svg width="120" height="120" viewbox="0 0 100 100" class="mx-auto mt-12 cat-float"><ellipse cx="50" cy="68" rx="27" ry="32" fill="#E8E8E8" /> <circle cx="50" cy="38" r="22" fill="#E8E8E8" /> <path d="M35 22 L28 5 L38 18 Z" fill="#FFB3D9" class="cat-ear" /> <path d="M65 22 L72 5 L62 18 Z" fill="#FFB3D9" class="cat-ear" /> <rect x="62" y="50" width="18" height="28" rx="4" fill="none" stroke="#FFB3D9" stroke-width="3" /> <rect x="65" y="53" width="12" height="20" rx="2" fill="#F5E6D3" /> <circle cx="71" cy="76" r="2" fill="#FFB3D9" /> <circle cx="43" cy="36" r="4" fill="#1a2b4a" /> <circle cx="57" cy="36" r="4" fill="#1a2b4a" /> <circle cx="50" cy="43" r="2" fill="#FF69B4" /> <path d="M45 46 Q50 49 55 46" stroke="#1a2b4a" stroke-width="2" fill="none" /> <path d="M20 30 Q18 25 20 22 Q23 20 25 22 Q27 20 30 22 Q32 25 30 30 Q25 35 25 35 Q25 35 20 30" fill="#FFB3D9" opacity="0.6" /> <path d="M85 35 Q83 30 85 27 Q88 25 90 27 Q92 25 95 27 Q97 30 95 35 Q90 40 90 40 Q90 40 85 35" fill="#F5E6D3" opacity="0.6" />
+     </svg>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-10 px-6 border-t-3 relative overflow-hidden" style="border-color: #F5E6D3; background-color: #152238;">
+    <div class="container mx-auto text-center relative z-10">
+     <p id="footer-text" class="text-xl cute-font mb-4" style="color: #F5E6D3;">Adinda's - 2026 ✨</p><!-- Cat paw prints trail -->
+     <div class="flex justify-center gap-6 mt-6 opacity-50">
+      <svg width="28" height="28" viewbox="0 0 100 100"><ellipse cx="50" cy="62" rx="16" ry="23" fill="#FFB3D9" /> <circle cx="36" cy="38" r="9" fill="#FFB3D9" /> <circle cx="50" cy="33" r="9" fill="#FFB3D9" /> <circle cx="64" cy="38" r="9" fill="#FFB3D9" />
+      </svg>
+      <svg width="28" height="28" viewbox="0 0 100 100" style="transform: translateY(8px);"><ellipse cx="50" cy="62" rx="16" ry="23" fill="#F5E6D3" /> <circle cx="36" cy="38" r="9" fill="#F5E6D3" /> <circle cx="50" cy="33" r="9" fill="#F5E6D3" /> <circle cx="64" cy="38" r="9" fill="#F5E6D3" />
+      </svg>
+      <svg width="28" height="28" viewbox="0 0 100 100"><ellipse cx="50" cy="62" rx="16" ry="23" fill="#FFB3D9" /> <circle cx="36" cy="38" r="9" fill="#FFB3D9" /> <circle cx="50" cy="33" r="9" fill="#FFB3D9" /> <circle cx="64" cy="38" r="9" fill="#FFB3D9" />
+      </svg>
+      <svg width="28" height="28" viewbox="0 0 100 100" style="transform: translateY(8px);"><ellipse cx="50" cy="62" rx="16" ry="23" fill="#F5E6D3" /> <circle cx="36" cy="38" r="9" fill="#F5E6D3" /> <circle cx="50" cy="33" r="9" fill="#F5E6D3" /> <circle cx="64" cy="38" r="9" fill="#F5E6D3" />
+      </svg>
+      <svg width="28" height="28" viewbox="0 0 100 100"><ellipse cx="50" cy="62" rx="16" ry="23" fill="#FFB3D9" /> <circle cx="36" cy="38" r="9" fill="#FFB3D9" /> <circle cx="50" cy="33" r="9" fill="#FFB3D9" /> <circle cx="64" cy="38" r="9" fill="#FFB3D9" />
+      </svg>
+     </div><!-- Sleeping/Walking Cat -->
+     <svg width="70" height="70" viewbox="0 0 100 100" class="cat-walk mx-auto mt-6" style="position: absolute; bottom: 10px; left: -80px;"><ellipse cx="50" cy="62" rx="22" ry="26" fill="#E8E8E8" /> <circle cx="50" cy="35" r="18" fill="#E8E8E8" /> <ellipse cx="50" cy="68" rx="20" ry="18" fill="#FFB3D9" /> <path d="M35 22 L30 8 L38 18 Z" fill="#C0C0C0" /> <path d="M65 22 L70 8 L62 18 Z" fill="#C0C0C0" /> <line x1="40" y1="32" x2="44" y2="32" stroke="#1a2b4a" stroke-width="2.5" /> <line x1="56" y1="32" x2="60" y2="32" stroke="#1a2b4a" stroke-width="2.5" /> <path d="M44 40 Q50 43 56 40" stroke="#1a2b4a" stroke-width="2" fill="none" /> <path d="M25 75 Q18 78 22 85" stroke="#C0C0C0" stroke-width="4" fill="none" class="cat-tail" /> <ellipse cx="35" cy="88" rx="6" ry="4" fill="#C0C0C0" opacity="0.5" /> <ellipse cx="65" cy="88" rx="6" ry="4" fill="#C0C0C0" opacity="0.5" />
+     </svg>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: "Adinda's",
+      main_name: "Adinda Nazwa Khairunnisa",
+      greeting_text: "Haloo, saya Adinda, seorang calon dokter gigi di masa depanmu!",
+      cta_portfolio: "Lihat Portofolio",
+      cta_contact: "Hubungi Saya",
+      about_title: "Tentang Saya",
+      about_intro: "Saya Adinda, yang kerap disapa Dinda. Saya memiliki pribadi yang ceria dan manis, serta berkacamata.",
+      about_interests: "Saya memiliki minat yang kuat pada bidang biologi dan bercita-cita untuk menjadi seorang dokter gigi.",
+      about_skills: "Di luar akademis, saya juga memiliki keunggulan pada bidang seni, khususnya bernyanyi dan berkreasi.",
+      portfolio_title: "Portofolio",
+      contact_title: "Hubungi Saya",
+      contact_email: "adindanazwa2404@gmail.com",
+      contact_phone: "081284916654",
+      contact_instagram: "@odjiemazwa",
+      footer_text: "Adinda's - 2026",
+      background_color: "#1a2b4a",
+      cream_color: "#F5E6D3",
+      pink_color: "#FFB3D9"
+    };
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const creamColor = config.cream_color || defaultConfig.cream_color;
+      const pinkColor = config.pink_color || defaultConfig.pink_color;
+
+      document.querySelector('.main-wrapper').style.backgroundColor = backgroundColor;
+      document.querySelector('header').style.backgroundColor = backgroundColor;
+      document.querySelector('header').style.borderBottomColor = creamColor;
+      document.querySelector('footer').style.borderTopColor = creamColor;
+
+      const creamElements = document.querySelectorAll('#site-title, #main-name, #greeting-text, #about-title, #about-intro, #about-interests, #about-skills, #portfolio-title, #contact-title, #footer-text');
+      creamElements.forEach(el => {
+        if (el) el.style.color = creamColor;
+      });
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.style.color = creamColor;
+      });
+
+      const ctaButtons = document.querySelectorAll('.cta-button');
+      ctaButtons.forEach(btn => {
+        btn.style.backgroundColor = pinkColor;
+        btn.style.color = creamColor;
+      });
+
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('main-name').textContent = config.main_name || defaultConfig.main_name;
+      document.getElementById('greeting-text').textContent = config.greeting_text || defaultConfig.greeting_text;
+      document.getElementById('cta-portfolio').textContent = config.cta_portfolio || defaultConfig.cta_portfolio;
+      document.getElementById('cta-contact').textContent = config.cta_contact || defaultConfig.cta_contact;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('about-intro').textContent = config.about_intro || defaultConfig.about_intro;
+      document.getElementById('about-interests').textContent = config.about_interests || defaultConfig.about_interests;
+      document.getElementById('about-skills').textContent = config.about_skills || defaultConfig.about_skills;
+      document.getElementById('portfolio-title').textContent = config.portfolio_title || defaultConfig.portfolio_title;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+      
+      const emailEl = document.getElementById('contact-email');
+      const emailValue = config.contact_email || defaultConfig.contact_email;
+      emailEl.textContent = emailValue;
+      emailEl.href = `mailto:${emailValue}`;
+      
+      const phoneEl = document.getElementById('contact-phone');
+      const phoneValue = config.contact_phone || defaultConfig.contact_phone;
+      phoneEl.textContent = phoneValue;
+      phoneEl.href = `tel:${phoneValue}`;
+      
+      const instaEl = document.getElementById('contact-instagram');
+      const instaValue = config.contact_instagram || defaultConfig.contact_instagram;
+      instaEl.textContent = instaValue;
+      const instaHandle = instaValue.replace('@', '');
+      instaEl.href = `https://instagram.com/${instaHandle}`;
+      
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.cream_color || defaultConfig.cream_color,
+              set: (value) => {
+                config.cream_color = value;
+                window.elementSdk.setConfig({ cream_color: value });
+              }
+            },
+            {
+              get: () => config.pink_color || defaultConfig.pink_color,
+              set: (value) => {
+                config.pink_color = value;
+                window.elementSdk.setConfig({ pink_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["main_name", config.main_name || defaultConfig.main_name],
+          ["greeting_text", config.greeting_text || defaultConfig.greeting_text],
+          ["cta_portfolio", config.cta_portfolio || defaultConfig.cta_portfolio],
+          ["cta_contact", config.cta_contact || defaultConfig.cta_contact],
+          ["about_title", config.about_title || defaultConfig.about_title],
+          ["about_intro", config.about_intro || defaultConfig.about_intro],
+          ["about_interests", config.about_interests || defaultConfig.about_interests],
+          ["about_skills", config.about_skills || defaultConfig.about_skills],
+          ["portfolio_title", config.portfolio_title || defaultConfig.portfolio_title],
+          ["contact_title", config.contact_title || defaultConfig.contact_title],
+          ["contact_email", config.contact_email || defaultConfig.contact_email],
+          ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+          ["contact_instagram", config.contact_instagram || defaultConfig.contact_instagram],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    document.getElementById('cta-portfolio').addEventListener('click', () => {
+      document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('cta-contact').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c58851dc73efd32',t:'MTc2OTY4NzUxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
